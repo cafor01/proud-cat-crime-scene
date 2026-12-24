@@ -12,15 +12,17 @@ text anywhere in the picture.
 A soft sage and cream room is tidy: a neat little landscape picture frame
 hangs on the wall, just a touch crooked. Across the lower third runs a warm
 wooden table. Center-left sits a huge orange tabby in a perfect show-cat pose:
-chest out, ears up, tail curled neatly around its clean cream paws, eyes
-half-closed in serene superiority, and a tiny satisfied smile that says it has
-done absolutely nothing wrong.
+chest out, ears up, both front legs clearly planted (one straight down, the
+other stretched over to rest on the evidence), tail curled neatly around its
+clean cream paws, big round wide-open eyes drifting calmly up and away, and a
+tiny blank "who, me?" mouth that says it has done absolutely nothing wrong.
 
 The crime scene is on the right and it is not subtle. A cracked terracotta
 flowerpot lies overturned, its mouth gaping, while a big dark fan of soil
 spills across the table. Tan roots dangle from the pot mouth and a green plant
-sprawls roots-up with its leaves splayed. Dark soil paw-prints march from the
-spill straight toward the cat. The cat's right front paw rests, casually,
+sprawls roots-up with its leaves splayed. Four dark soil paw-prints march
+clearly from the spill straight toward the cat's paws. The cat's right front
+paw rests, casually,
 right on top of the evidence: a broken terracotta shard at the edge of the
 spill. A single leaf is stuck to the top of its head, and one soil smudge sits
 on the cheek nearest the mess. The cat remains immaculate and completely
@@ -60,10 +62,10 @@ ENTRY_OUTPUT=work/preview.png python3 -P -s main.py
 
 - Rendered twice in separate directories, once through the argv override and
   once through `ENTRY_OUTPUT`: the two PNG files are byte-identical
-  (SHA-256 `3434c8cbd4602dcfe349762deb87190900b10ea5c0d6020369d8043e9a304cc9`).
+  (SHA-256 `0bec1e1a332526ae78f531ace99d48fc56d1f28121733525d3c1eb0bb87172c2`).
 - Output is a complete PNG: `IHDR`, `IDAT`, `IEND` chunks with valid CRCs.
 - Dimensions 1024x1024, 8-bit RGB, non-interlaced.
-- File size 23,710 bytes, well under the 1 MiB (1,048,576 byte) cap.
+- File size 24,172 bytes, well under the 1 MiB (1,048,576 byte) cap.
 - No text is drawn anywhere in the image.
 - No `__pycache__` or build artifacts are kept in the repository.
 

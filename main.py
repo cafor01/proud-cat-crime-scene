@@ -48,7 +48,7 @@ CREAM = (248, 228, 195)         # chest, muzzle, paws
 CREAM_LIGHT = (252, 238, 214)
 INNER_EAR = (231, 163, 152)
 NOSE = (217, 120, 110)
-EYE = (245, 215, 110)
+IRIS = (196, 156, 70)           # calm golden-hazel iris
 
 TERRA = (217, 124, 74)          # terracotta pot
 TERRA_LIGHT = (232, 143, 90)
@@ -423,7 +423,7 @@ def draw_evidence(c):
 
 def draw_extended_arm(c):
     """Cat's right foreleg, drawn before the body so its shoulder is hidden."""
-    arm = [(424, 792), (462, 824), (496, 848), (516, 858)]
+    arm = [(396, 688), (458, 722), (498, 762), (512, 812), (519, 850)]
     c.polyline(arm, 62, DARK)
     c.polyline(arm, 46, ORANGE)
 
@@ -440,18 +440,18 @@ def draw_cat_body(c):
                            (483, 742, 444, 746), (476, 792, 438, 804)):
         c.thick_line(x0, y0, x1, y1, 12, ORANGE_DARK)
 
-    # straight left front leg with a clean cream paw
-    c.thick_line(302, 752, 302, 870, 60, DARK)
-    c.thick_line(302, 752, 302, 870, 44, ORANGE)
-    c.oval(300, 884, 37, 27, CREAM, outline_w=10)
-    c.thick_line(289, 889, 289, 902, 5, DARK)
-    c.thick_line(311, 889, 311, 902, 5, DARK)
+    # straight left front leg with a clean cream paw (first of two legs)
+    c.thick_line(292, 750, 292, 870, 60, DARK)
+    c.thick_line(292, 750, 292, 870, 44, ORANGE)
+    c.oval(291, 884, 37, 27, CREAM, outline_w=10)
+    c.thick_line(280, 889, 280, 902, 5, DARK)
+    c.thick_line(302, 889, 302, 902, 5, DARK)
 
 
 def draw_paw_trail(c):
     """Soil paw-prints from the spill straight to the cat's clean paws."""
-    for cx, cy in ((602, 964), (562, 940), (522, 966), (480, 948)):
-        paw_print(c, cx, cy, 1.0, SOIL)
+    for cx, cy in ((626, 974), (586, 953), (546, 977), (506, 956)):
+        paw_print(c, cx, cy, 1.12, SOIL_DARK)
 
 
 def draw_tail(c):
@@ -477,7 +477,7 @@ def draw_extended_paw(c):
 
 
 def draw_cat_head(c):
-    """Huge serene face: ears, tabby stripes, half-lidded eyes, smug smile."""
+    """Huge innocent face: ears, stripes, round wide-open eyes, tiny blank mouth."""
     # ears: ink outer triangle, orange coat inset, pink inner ear
     left_ear = [(200, 366), (172, 270), (312, 328)]
     right_ear = [(380, 328), (520, 270), (492, 366)]
@@ -513,26 +513,18 @@ def draw_cat_head(c):
     c.polygon(nose, NOSE)
     c.polygon_outline(nose, 5, DARK)
 
-    # tiny satisfied smile
-    c.thick_line(345, 507, 345, 517, 6, DARK)
-    c.arc(333, 516, 12, 12, 0, 180, 6, DARK, steps=16)
-    c.arc(357, 516, 12, 12, 0, 180, 6, DARK, steps=16)
-    c.thick_line(321, 516, 316, 509, 5, DARK)
-    c.thick_line(369, 516, 374, 509, 5, DARK)
+    # tiny blank "who, me?" mouth: a small, neutral cat mouth
+    c.thick_line(345, 507, 345, 515, 5, DARK)
+    c.arc(338, 515, 7, 6.5, 0, 180, 5, DARK, steps=16)
+    c.arc(352, 515, 7, 6.5, 0, 180, 5, DARK, steps=16)
 
-    # half-lidded, unbothered eyes
-    for ex, ey, lid_l, lid_r in ((285, 452, (247, 453), (323, 449)),
-                                 (405, 452, (367, 449), (443, 453))):
-        lower = []
-        for i in range(25):
-            a = math.pi * i / 24.0
-            lower.append((ex + 34 * math.cos(a), ey + 22 * math.sin(a)))
-        lower.append((ex - 34, ey))
-        c.polygon(lower, EYE)
-        c.polyline(lower, 6, DARK)
-        c.ellipse(ex + 5, ey + 11, 8, 11, DARK)
-        c.circle(ex + 9, ey + 15, 2.6, CREAM_LIGHT)
-        c.thick_line(lid_l[0], lid_l[1], lid_r[0], lid_r[1], 8, DARK)
+    # round, wide-open, innocent eyes with a calm up-and-away gaze
+    for ex, ey in ((283, 444), (407, 444)):
+        c.oval(ex, ey, 35, 33, CREAM_LIGHT, outline_w=9)
+        # iris and pupil sit high and off to one side: "who, me?"
+        c.circle(ex + 6, ey - 8, 14, IRIS)
+        c.circle(ex + 7, ey - 9, 8.5, DARK)
+        c.circle(ex + 11, ey - 13, 3.8, CREAM_LIGHT)
 
     # neat whiskers
     for x0, y0, x1, y1 in ((252, 500, 118, 478), (248, 514, 108, 512),
